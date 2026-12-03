@@ -13,6 +13,8 @@ Questo progetto è una webapp Django per prenotare aule. Segui queste istruzioni
 
 ## Do
 
+- Esegui solo le modifiche chieste nel task assegnato. Non aggiungere funzioni, campi, pagine, dipendenze, refactoring o miglioramenti non richiesti.
+- Considera il task finito solo quando tutti i requisiti e i criteri di completamento scritti nel task sono soddisfatti. Controlla il risultato e correggi i problemi pertinenti prima di fermarti; non lasciare parti richieste a metà.
 - Prima di modificare il codice, guarda i modelli, le viste, gli URL, i template e le dipendenze già presenti. Segui le convenzioni esistenti quando sono compatibili con questi requisiti.
 - Tieni la gestione di aule e prenotazioni nel pannello Django Admin, a meno che il progetto non abbia già un'interfaccia amministrativa esplicitamente richiesta.
 - Per ogni prenotazione controlla almeno che aula, data e orari siano presenti e validi, che l'orario di fine sia successivo a quello di inizio e che non esista un'intersezione con un'altra prenotazione della stessa aula.
