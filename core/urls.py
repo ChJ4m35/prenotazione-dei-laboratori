@@ -17,6 +17,9 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
+from reservations.views import reservation_list
+
 urlpatterns = [
+    path('', reservation_list, name='reservation_list'),
     path('admin/', admin.site.urls),
 ]

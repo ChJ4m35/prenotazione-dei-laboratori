@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}Prenotazioni delle aule{% endblock %}
+
+{% block extra_head %}
+<style>
+  .page {
+    width: 100%;
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .page-header {
+    margin-bottom: 2rem;
+  }
+
+  .page-title {
+    margin: 0;
+    font-size: 1.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .page-intro {
+    margin: 0.5rem 0 0;
+    max-width: 42rem;
+  }
+
+  .page-section {
+    margin-top: 2rem;
+  }
+
+  .filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem;
+  }
+
+  .filter-form .field {
+    flex: 1 1 16rem;
+    min-width: 0;
+  }
+
+  @media (max-width: 39.999rem) {
+    .filter-form .btn {
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .page {
+      padding: 3rem 2rem 5rem;
+    }
+
+    .page-title {
+      font-size: 2.25rem;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="page">
+  <header class="page-header">
+    <h1 class="page-title">Prenotazioni delle aule</h1>
+    <p class="page-intro">
+      Consulta le prenotazioni delle aule per il giorno che ti interessa.
+    </p>
+  </header>
+
+  <div class="card">
+    <header>
+      <h2>Scelta del giorno</h2>
+      <p>Seleziona una data per vedere le prenotazioni di quel giorno.</p>
+    </header>
+    <section>
+      <form class="filter-form" method="get" action="{% url 'reservation_list' %}">
+        <div role="group" class="field">
+          <label for="giorno">Giorno</label>
+          <input class="input" type="date" id="giorno" name="giorno" value="{{ selected_date|date:'Y-m-d' }}">
+        </div>
+        <button type="submit" class="btn">Mostra prenotazioni</button>
+      </form>
+    </section>
+  </div>
+
+  {% if invalid_date %}
+  <div class="alert page-section" data-variant="destructive" role="alert">
+    <h2>Data non valida</h2>
+    <section>Il giorno indicato non è una data valida. Mostro le prenotazioni di oggi.</section>
+  </div>
+  {% endif %}
+
+  <section class="page-section" aria-labelledby="risultati-titolo">
+    <div class="card">
+      <header>
+        <h2 id="risultati-titolo">Prenotazioni di {{ selected_date|date:"l d F Y" }}</h2>
+        {% if reservations %}
+        <p>{{ reservations|length }} prenotazion{{ reservations|length|pluralize:"e,i" }} in programma.</p>
+        {% endif %}
+      </header>
+      <section>
+        {% if reservations %}
+        <div class="table-container">
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">Aula</th>
+                <th scope="col">Inizio</th>
+                <th scope="col">Fine</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for reservation in reservations %}
+              <tr>
+                <td><strong>{{ reservation.room.name }}</strong></td>
+                <td>{{ reservation.start_time|time:"H:i" }}</td>
+                <td>{{ reservation.end_time|time:"H:i" }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <section class="empty">
+          <header>
+            <h3>Nessuna prenotazione</h3>
+            <p>Non ci sono prenotazioni per il giorno selezionato.</p>
+          </header>
+        </section>
+        {% endif %}
+      </section>
+    </div>
+  </section>
+</main>
+{% endblock %}
