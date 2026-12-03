@@ -83,7 +83,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 
 LANGUAGE_CODE = 'it-it'
-TIME_ZONE = 'CET'
+TIME_ZONE = 'Europe/Rome'
 
 
 STATIC_URL = 'static/'
